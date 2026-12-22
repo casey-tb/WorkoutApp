@@ -97,7 +97,7 @@ Backup ships in phase 2, before there's any data worth losing.
 
 ## Open questions
 
-1. Which look: Plates, Logbook, Scoreboard, or a mix?
+1. Which layout: One page, Guided, Log thread, Lift board, or a mix? Colors and style get decided after this. The first three looks (Plates, Logbook, Scoreboard) didn't land.
 2. What's your current routine? Days, exercises, rough sets and reps.
 3. How many days a week are you aiming for?
 4. Pounds, right? (Assumed yes.)
