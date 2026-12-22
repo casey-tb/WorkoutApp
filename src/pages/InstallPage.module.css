@@ -1,0 +1,60 @@
+.page {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 32px 20px 48px;
+}
+
+.page img {
+  display: block;
+  margin-bottom: 24px;
+  border: 1px solid var(--outline-quiet);
+  border-radius: 20px;
+}
+
+.page > p {
+  margin-top: 10px;
+  color: var(--text-quiet);
+  font-size: 17px;
+}
+
+.steps {
+  margin: 28px 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  display: grid;
+  gap: 6px;
+}
+
+.steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 14px;
+  align-items: center;
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--card);
+  font-size: 17px;
+}
+
+.steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  height: 36px;
+  border-radius: 18px;
+  background: var(--idle);
+  font-weight: 700;
+}
+
+.share {
+  width: 20px;
+  height: 20px;
+  vertical-align: -3px;
+  fill: none;
+  stroke: var(--day-blue);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
