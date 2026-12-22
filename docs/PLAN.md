@@ -1,6 +1,6 @@
 # Workout tracker: the plan
 
-Status: planning. No app code until the open questions at the bottom are answered.
+Status: planning. No app code until the user says to start.
 
 ## Goal
 
@@ -10,7 +10,9 @@ If a feature doesn't help with logging faster or seeing progress, it doesn't go 
 
 ## Who it's for
 
-One lifter, one iPhone. It runs as a web page on GitHub Pages, added to the home screen. It has to work with zero signal, one hand, and sweaty thumbs.
+One lifter to start, but built like a real app that anyone could pick up. It runs as a web page on GitHub Pages, added to an iPhone home screen. It has to work with zero signal, one hand, and sweaty thumbs.
+
+**Nothing personal is built into the code.** Splits, exercises, goals, units and colors are all set inside the app. If a stranger opened the link, it should make sense to them with no explanation.
 
 ## Layout
 
@@ -18,23 +20,27 @@ Two pages, switched by two tabs at the bottom.
 
 **Log** is for doing the workout. The whole day is on one screen: each exercise shows today's weight, what you did last time, and whether the weight went up. Tap a set box to log it as shown, tap it again to fix it. No charts here. Tabs at the top switch between days and cardio, and "Edit" changes the routine.
 
+Exercises with up to 3 sets show the boxes beside the name. With 4 or more, the boxes move to their own row and wrap. The day tabs scroll sideways when there are too many to fit.
+
 **Progress** is for looking back. One scrolling page: lifts with small charts, hard sets per muscle, a calendar of days trained, records, and cardio. Tap a lift for its full chart and sessions. Tap a calendar day to see or fix that workout. Settings and backup live here too.
 
 There's no finish button. Sets save as you tap them, and a workout closes itself after a few hours without a new set.
 
 ## What v1 does
 
-1. **Routine.** Build a split out of days (Push, Pull, Legs, whatever). Rename, reorder, swap exercises any time. Changing a routine never changes past workouts.
-2. **Today.** Opens on the next day in the rotation. It follows order, not weekdays, so missing Tuesday doesn't break anything. You can always pick a different day.
-3. **Logging.** Weight and reps come pre-filled. Tap to confirm a set, adjust if it went differently. Every tap saves immediately, so closing the app mid-workout loses nothing.
-4. **Weight suggestions.** Rules below.
-5. **Rest timer.** Starts when you log a set.
-6. **Cardio.** Pick a type, enter time, distance optional. Pace is worked out for you.
-7. **Bodyweight exercises.** Same as any other exercise. Weight means "added weight" and can be 0.
-8. **Progress.** Three views: strength per lift, hard sets per muscle per week, days trained per week.
-9. **History.** Every past workout, viewable and editable.
-10. **Exercise list.** Searchable, comes pre-loaded, and you can add your own.
-11. **Backup and restore.** One tap makes a file you save to iCloud Drive. The app reminds you when it's been a while.
+1. **First run.** Pick a starter split (push/pull/legs, upper/lower, full body, body part) or build your own, and pick pounds or kilograms. That's the whole setup. Everything else has a default.
+2. **Routine.** Add, rename, reorder and delete days and exercises any time. Each exercise has its own sets, rep range, weight step and rest time. Removing something can be undone. Changing a routine never changes past workouts.
+3. **Today.** Opens on the next day in the rotation. It follows order, not weekdays, so missing Tuesday doesn't break anything. You can always pick a different day.
+4. **Logging.** Weight and reps come pre-filled. Tap to confirm a set, adjust if it went differently. Every tap saves immediately, so closing the app mid-workout loses nothing.
+5. **Weight suggestions.** Rules below.
+6. **Rest timer.** Starts when you log a set.
+7. **Cardio.** Pick a type, enter time, distance optional. Pace is worked out for you.
+8. **Bodyweight exercises.** Same as any other exercise. Weight means "added weight" and can be 0.
+9. **Progress.** Three views: strength per lift, hard sets per muscle per week, days trained per week.
+10. **History.** Every past workout, viewable and editable.
+11. **Exercise list.** Searchable, comes pre-loaded, and you can add your own.
+12. **Backup and restore.** One tap makes a file you save to iCloud Drive. The app reminds you when it's been a while.
+13. **Settings.** Goals, units, default rest, light or dark, and a small set of accent colors that are all checked for readability.
 
 ## What v1 doesn't do
 
@@ -92,25 +98,35 @@ Security basics: no third-party scripts, a content security policy, deploy permi
 - **Exercise:** name, main muscle, helper muscles, equipment, type (weight, bodyweight, cardio), weight step
 - **Routine:** ordered days, each with ordered exercises, set count, rep range, rest time
 - **Workout:** date, start and end, day name, and the exercises and sets as they were done, plus whether each exercise was marked to move up. It's a copy, not a link to the routine, which is why editing a split can't rewrite history
-- **Settings:** units, weekly goals, last backup date
-- Every record has a unique ID and an updated time, so sync could be added later
+- **Settings:** units, weekly goals, default rest, theme, accent color, last backup date
+- Weights are stored with the unit they were entered in, so switching between lb and kg never rounds old numbers
+
+## If this gets shared later
+
+Sharing the link already works without a database. Everyone who installs it gets their own copy, with their own data on their own phone.
+
+A database is only needed for seeing the same data on several devices, recovering it after losing a phone, or anything social. These choices keep that door open without building it now:
+
+- All saving and loading goes through one part of the code. Screens never touch the database directly, so adding a server later means changing one place
+- Every record has a random unique ID, a created time and an updated time
+- Deleted records are marked as deleted, not erased, so other devices could find out about it
+- Colors and sizes are defined once and reused, so themes don't need a redesign
+
+If accounts happen, the likely route is Supabase (hosted Postgres with logins), with rules in the database that stop anyone reading someone else's rows. The app would still work offline first. At that point we'd be holding other people's data, so logins, deletion requests and a privacy page come with it. That's its own project, after v1 is solid.
 
 ## Build order
 
 Each phase ends with something usable on the phone.
 
 1. **Skeleton.** Empty app live on GitHub Pages. *Done when:* it installs on the iPhone and opens in airplane mode.
-2. **Logging.** Routines, today, sets, rest timer, saving, backup and restore. *Done when:* you do one real gym session on it, and a backup restores everything.
+2. **Logging.** First run, routine editing, custom exercises, today, sets, rest timer, saving, backup and restore. *Done when:* you do one real gym session on it, and a backup restores everything.
 3. **Use it for a week.** Fix whatever annoys you before adding more.
 4. **Progress.** Suggestions, three progress views, history editing. *Done when:* you can answer "am I getting stronger at bench?" in under ten seconds.
-5. **Finish.** Cardio, custom exercises, empty screens, app icon, polish.
+5. **Finish.** Cardio, themes, empty screens, app icon, polish.
 
 Backup ships in phase 2, before there's any data worth losing.
 
 ## Open questions
 
-1. Colors and style. The layout is settled (see above). The first three looks (Plates, Logbook, Scoreboard) didn't land.
-2. What's your current routine? Days, exercises, rough sets and reps.
-3. How many days a week are you aiming for?
-4. Pounds, right? (Assumed yes.)
-5. What's it called? The name goes under the icon, so about 12 characters or less.
+1. Default colors and style. The first three looks (Plates, Logbook, Scoreboard) didn't land. Next step is trying new ones on the settled layout.
+2. App name. It needs a default of about 12 characters. iOS lets each person rename it when they add it to their home screen.

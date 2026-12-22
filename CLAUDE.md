@@ -1,6 +1,6 @@
 # Workout tracker
 
-A personal workout tracker. Runs as a web app on GitHub Pages, installed to an iPhone home screen. One user, no server, no accounts.
+A workout tracker. Runs as a web app on GitHub Pages, installed to an iPhone home screen. No server and no accounts in v1, but built like a real app that could be shared later.
 
 Read `docs/PLAN.md` before doing any work. It has the scope, data shapes, suggestion rules and build order. If a request conflicts with it, say so, and update the plan when a decision changes.
 
@@ -13,6 +13,8 @@ Read `docs/PLAN.md` before doing any work. It has the scope, data shapes, sugges
 - **Past workouts are copies.** Editing a routine must never change history.
 - **This repo is public.** Never commit backup files, real workout data or personal details.
 - **One hand, mid-set.** Tap targets are 44px or bigger, inputs are at least 16px (smaller makes iOS zoom in), and main actions sit in the bottom half of the screen.
+- **Nothing personal in the code.** Routines, goals, units and look are set in the app. Ship sensible defaults.
+- **One way in and out of storage.** Screens never call Dexie directly, so a server could be added later.
 - **No new dependency** without saying why the plan's stack can't do it.
 
 ## Working with the user
@@ -21,3 +23,18 @@ Read `docs/PLAN.md` before doing any work. It has the scope, data shapes, sugges
 - Push back when an idea is bad. Don't agree just to agree.
 - Write UI text in plain sentence case. No emoji, no gradients, no filler copy.
 - Finish one build phase before starting the next.
+
+## What we've learned
+
+Read this before starting. When the user corrects you, states a preference, or you catch your own mistake, add or sharpen a line here in the same turn, then commit it. Keep it short: merge similar lines and delete ones that stop being true. This repo is public, so no personal details.
+
+**How the user works**
+- Reacts best to pictures. Show a mockup before describing a design at length.
+- Likes mixing parts of different options, so show options that can be combined.
+- Wants you to make the small calls yourself. Pick a sensible default, say what you picked, and keep moving. Save questions for things only they can decide.
+- Wants plain talk and honest opinions.
+
+**Mistakes not to repeat**
+- Offered three "different" designs that were one layout in different colors. Options have to differ in how they work. Settle layout first, then style.
+- Asked for the user's routine, goals and app details as if they'd be hard-coded. If a user might want to change it, make it editable in the app and don't ask.
+- Designed screens around one tidy example (3 sets, reps under 10, 5 short tabs). Check every screen with too little and too much: no data, 1 set, 8 sets, 20 reps, long names, a dozen days.
