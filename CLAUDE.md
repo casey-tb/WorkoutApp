@@ -33,6 +33,8 @@ Read this before starting. When the user corrects you, states a preference, or y
 - Likes mixing parts of different options, so show options that can be combined.
 - Wants you to make the small calls yourself. Pick a sensible default, say what you picked, and keep moving. Save questions for things only they can decide.
 - Wants plain talk and honest opinions.
+- Wants every decision checked from two sides: a lifter in the middle of a hard session, and a senior developer who has to maintain it.
+- Is fine with tools being installed when they help. Say what and why, and still ask before anything outside this project.
 
 **Mistakes not to repeat**
 - Offered three "different" designs that were one layout in different colors. Options have to differ in how they work. Settle layout first, then style.

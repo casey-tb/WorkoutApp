@@ -26,6 +26,16 @@ Exercises with up to 3 sets show the boxes beside the name. With 4 or more, the 
 
 There's no finish button. Sets save as you tap them, and a workout closes itself after a few hours without a new set.
 
+**Details that matter under the bar**
+
+- Dumbbell and single-arm weights say "each", so 60 never means two 30s
+- Each exercise can hold a short note, like a seat height or pin number, shown right on the Log page
+- Boxes are filled in with last time's reps. On a new weight they start at the bottom of the rep range, then follow what you got on the set before
+- Tapping a barbell weight shows which plates go on each side
+- Weight steps are set per exercise. Going from 20 to 25 on lateral raises is a 25% jump, so small lifts need small steps or more reps first
+- The boxes are for working sets. Warm-ups don't get logged
+- Color is never the only signal. Done, next and not done also differ in fill or outline
+
 ## What v1 does
 
 1. **First run.** Pick a starter split (push/pull/legs, upper/lower, full body, body part) or build your own, and pick pounds or kilograms. That's the whole setup. Everything else has a default.
@@ -95,7 +105,7 @@ Security basics: no third-party scripts, a content security policy, deploy permi
 
 ## Data
 
-- **Exercise:** name, main muscle, helper muscles, equipment, type (weight, bodyweight, cardio), weight step
+- **Exercise:** name, main muscle, helper muscles, equipment, type (weight, bodyweight, cardio), whether weight is per hand, weight step, note
 - **Routine:** ordered days, each with ordered exercises, set count, rep range, rest time
 - **Workout:** date, start and end, day name, and the exercises and sets as they were done, plus whether each exercise was marked to move up. It's a copy, not a link to the routine, which is why editing a split can't rewrite history
 - **Settings:** units, weekly goals, default rest, theme, accent color, last backup date
@@ -128,5 +138,5 @@ Backup ships in phase 2, before there's any data worth losing.
 
 ## Open questions
 
-1. Default colors and style. The first three looks (Plates, Logbook, Scoreboard) didn't land. Next step is trying new ones on the settled layout.
+1. Default style. Four are on the table: Day colors, Weight room, Blocks, Quiet.
 2. App name. It needs a default of about 12 characters. iOS lets each person rename it when they add it to their home screen.
