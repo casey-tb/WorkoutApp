@@ -1,0 +1,36 @@
+.empty {
+  margin-top: 72px;
+}
+
+.empty p {
+  margin-top: 10px;
+  color: var(--text-quiet);
+  font-size: 17px;
+}
+
+.placeholders {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.placeholders span {
+  height: 112px;
+  border: 2px dashed var(--outline-quiet);
+  border-radius: 18px;
+}
+
+.empty .status {
+  margin-top: 28px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 16px;
+}
+
+.empty .version {
+  margin-top: 28px;
+  font-size: 14px;
+}

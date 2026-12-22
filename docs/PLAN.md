@@ -1,6 +1,6 @@
 # Workout tracker: the plan
 
-Status: planning done, waiting for the go-ahead to build. How it looks is in [DESIGN.md](DESIGN.md).
+Status: phase 1 is built and waiting on a real iPhone test. How it looks is in [DESIGN.md](DESIGN.md).
 
 ## Goal
 
@@ -95,7 +95,7 @@ The repo is public. The code is visible to anyone, but workout data stays on the
 | Language | TypeScript | Catches bad data shapes before they reach the phone |
 | UI | React + Vite | Most documentation and examples of any option, and useful to know |
 | Storage | IndexedDB through Dexie | The browser's built-in database. Dexie makes it bearable and handles upgrades between versions |
-| Offline | vite-plugin-pwa | Caches the app on the phone. Updates apply at launch, never mid-workout |
+| Offline | vite-plugin-pwa | Caches the app on the phone. Updates download in the background and apply after the app is fully closed, never mid-workout |
 | Charts | Hand-written SVG | Three simple charts don't justify a library |
 | Tests | Vitest for the math, Playwright for the screens | Suggestions and backups are where bugs would hurt |
 | Hosting | GitHub Actions to GitHub Pages | Merge to main and it's live |
@@ -132,7 +132,7 @@ Each phase ends with something usable on the phone.
 2. **Logging.** First run, routine editing, custom exercises, today, sets, rest timer, saving, backup and restore. *Done when:* you do one real gym session on it, and a backup restores everything.
 3. **Use it for a week.** Fix whatever annoys you before adding more.
 4. **Progress.** Suggestions, three progress views, history editing. *Done when:* you can answer "am I getting stronger at bench?" in under ten seconds.
-5. **Finish.** Cardio, themes, empty screens, app icon, polish.
+5. **Finish.** Cardio, themes, empty screens, polish. Light mode needs a dark strip behind the clock, because iOS always draws it in white for this kind of app.
 
 Backup ships in phase 2, before there's any data worth losing.
 
