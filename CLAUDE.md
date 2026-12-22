@@ -43,4 +43,5 @@ Read this before starting. When the user corrects you, states a preference, or y
 - Asked for the user's routine, goals and app details as if they'd be hard-coded. If a user might want to change it, make it editable in the app and don't ask.
 - Colored muscles by training day, which only works for push/pull/legs. Check every idea against full body, upper/lower and custom splits.
 - Wrote `useEffect(() => someCall())`, which hands React the return value as a cleanup function. It blanked the app on every tab change. Always use braces in effects.
+- Called the site live because the deploy job was green, but Pages was in "Deploy from a branch" mode and served the raw source over it, which shows as a blank white page. After a deploy, check that no "pages build and deployment" run exists or finished later. Pages source must be GitHub Actions.
 - Designed screens around one tidy example (3 sets, reps under 10, 5 short tabs). Check every screen with too little and too much: no data, 1 set, 8 sets, 20 reps, long names, a dozen days.
