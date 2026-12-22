@@ -1,6 +1,6 @@
 # Workout tracker: the plan
 
-Status: planning. No app code until the user says to start.
+Status: planning done, waiting for the go-ahead to build. How it looks is in [DESIGN.md](DESIGN.md).
 
 ## Goal
 
@@ -50,7 +50,7 @@ There's no finish button. Sets save as you tap them, and a workout closes itself
 10. **History.** Every past workout, viewable and editable.
 11. **Exercise list.** Searchable, comes pre-loaded, and you can add your own.
 12. **Backup and restore.** One tap makes a file you save to iCloud Drive. The app reminds you when it's been a while.
-13. **Settings.** Goals, units, default rest, light or dark, and a small set of accent colors that are all checked for readability.
+13. **Settings.** Goals, units, default rest, and dark, light or match phone. Dark is the default. Day colors are picked in Edit routine, from a set checked for readability.
 
 ## What v1 doesn't do
 
@@ -106,9 +106,9 @@ Security basics: no third-party scripts, a content security policy, deploy permi
 ## Data
 
 - **Exercise:** name, main muscle, helper muscles, equipment, type (weight, bodyweight, cardio), whether weight is per hand, weight step, note
-- **Routine:** ordered days, each with ordered exercises, set count, rep range, rest time
-- **Workout:** date, start and end, day name, and the exercises and sets as they were done, plus whether each exercise was marked to move up. It's a copy, not a link to the routine, which is why editing a split can't rewrite history
-- **Settings:** units, weekly goals, default rest, theme, accent color, last backup date
+- **Routine:** ordered days, each with a name, a color and ordered exercises, and per exercise a set count, rep range and rest time
+- **Workout:** date, start and end, the day's id, name and color, and the exercises and sets as they were done, plus whether each exercise was marked to move up. It's a copy, not a link to the routine, which is why editing a split can't rewrite history. The calendar uses the day's current color if the day still exists, and the saved one if it was deleted
+- **Settings:** units, weekly goals, default rest, theme, last backup date
 - Weights are stored with the unit they were entered in, so switching between lb and kg never rounds old numbers
 
 ## If this gets shared later
@@ -138,5 +138,4 @@ Backup ships in phase 2, before there's any data worth losing.
 
 ## Open questions
 
-1. Default style. Four are on the table: Day colors, Weight room, Blocks, Quiet.
-2. App name. It needs a default of about 12 characters. iOS lets each person rename it when they add it to their home screen.
+None that block building. The working name is **Third Set**, which matches the icon: two sets done, one to go. A quick search found no workout app using it. Search properly before sharing this widely. ("Overload" was the first idea, but several App Store workout apps already use it.)

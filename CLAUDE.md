@@ -2,7 +2,7 @@
 
 A workout tracker. Runs as a web app on GitHub Pages, installed to an iPhone home screen. No server and no accounts in v1, but built like a real app that could be shared later.
 
-Read `docs/PLAN.md` before doing any work. It has the scope, data shapes, suggestion rules and build order. If a request conflicts with it, say so, and update the plan when a decision changes.
+Read `docs/PLAN.md` before doing any work. It has the scope, data shapes, suggestion rules and build order. Read `docs/DESIGN.md` before touching anything visible. If a request conflicts with it, say so, and update the plan when a decision changes.
 
 **Current phase: planning.** Don't write app code until the user says to start building. Update this line when the phase changes.
 
@@ -39,4 +39,5 @@ Read this before starting. When the user corrects you, states a preference, or y
 **Mistakes not to repeat**
 - Offered three "different" designs that were one layout in different colors. Options have to differ in how they work. Settle layout first, then style.
 - Asked for the user's routine, goals and app details as if they'd be hard-coded. If a user might want to change it, make it editable in the app and don't ask.
+- Colored muscles by training day, which only works for push/pull/legs. Check every idea against full body, upper/lower and custom splits.
 - Designed screens around one tidy example (3 sets, reps under 10, 5 short tabs). Check every screen with too little and too much: no data, 1 set, 8 sets, 20 reps, long names, a dozen days.
