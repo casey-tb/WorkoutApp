@@ -12,6 +12,16 @@ If a feature doesn't help with logging faster or seeing progress, it doesn't go 
 
 One lifter, one iPhone. It runs as a web page on GitHub Pages, added to the home screen. It has to work with zero signal, one hand, and sweaty thumbs.
 
+## Layout
+
+Two pages, switched by two tabs at the bottom.
+
+**Log** is for doing the workout. The whole day is on one screen: each exercise shows today's weight, what you did last time, and whether the weight went up. Tap a set box to log it as shown, tap it again to fix it. No charts here. Tabs at the top switch between days and cardio, and "Edit" changes the routine.
+
+**Progress** is for looking back. One scrolling page: lifts with small charts, hard sets per muscle, a calendar of days trained, records, and cardio. Tap a lift for its full chart and sessions. Tap a calendar day to see or fix that workout. Settings and backup live here too.
+
+There's no finish button. Sets save as you tap them, and a workout closes itself after a few hours without a new set.
+
 ## What v1 does
 
 1. **Routine.** Build a split out of days (Push, Pull, Legs, whatever). Rename, reorder, swap exercises any time. Changing a routine never changes past workouts.
@@ -30,17 +40,19 @@ One lifter, one iPhone. It runs as a web page on GitHub Pages, added to the home
 
 Accounts, cloud sync, social feed, progress photos, AI coaching, Apple Watch, calorie tracking. Good later candidates: supersets, plate calculator settings, CSV export, bodyweight log.
 
-## How suggestions work
+## How moving up works
+
+When you finish an exercise, a "Move up next time" checkbox appears under it. The app checks it for you when you've earned it, and you can always change it. If it's checked, next time's weight is already raised when you open the Log page.
 
 Every exercise in a routine has a rep range, like 6 to 8.
 
 | What happened last time | What the app suggests |
 |---|---|
-| Hit the top of the range on every set | Go up one step (5 lb by default, set per exercise) |
-| Landed inside the range | Same weight, try to beat your reps |
+| Hit the top of the range on every set | Checks "Move up" for you. One step is 5 lb by default, set per exercise |
+| Landed inside the range | Leaves it unchecked. Same weight, try to beat your reps |
 | Fell below the range on any set, two sessions in a row | Drop about 10% and build back up |
 
-This is called double progression. It's simple enough that the app can always show a one-line reason next to the number. It's a suggestion and never blocks what you type.
+This is called double progression. It's a suggestion and never blocks what you type.
 
 ## How progress is measured
 
@@ -79,7 +91,7 @@ Security basics: no third-party scripts, a content security policy, deploy permi
 
 - **Exercise:** name, main muscle, helper muscles, equipment, type (weight, bodyweight, cardio), weight step
 - **Routine:** ordered days, each with ordered exercises, set count, rep range, rest time
-- **Workout:** date, start and end, day name, and the exercises and sets as they were done. It's a copy, not a link to the routine, which is why editing a split can't rewrite history
+- **Workout:** date, start and end, day name, and the exercises and sets as they were done, plus whether each exercise was marked to move up. It's a copy, not a link to the routine, which is why editing a split can't rewrite history
 - **Settings:** units, weekly goals, last backup date
 - Every record has a unique ID and an updated time, so sync could be added later
 
@@ -97,7 +109,7 @@ Backup ships in phase 2, before there's any data worth losing.
 
 ## Open questions
 
-1. Which layout: One page, Guided, Log thread, Lift board, or a mix? Colors and style get decided after this. The first three looks (Plates, Logbook, Scoreboard) didn't land.
+1. Colors and style. The layout is settled (see above). The first three looks (Plates, Logbook, Scoreboard) didn't land.
 2. What's your current routine? Days, exercises, rough sets and reps.
 3. How many days a week are you aiming for?
 4. Pounds, right? (Assumed yes.)
