@@ -11,6 +11,6 @@ npm install
 npm run dev
 ```
 
-`npm test` builds the app and tests that build. The first time, run `npx playwright install chromium`.
+`npm test` runs the logic and storage tests, then builds the app and tests that build in Chromium at iPhone size. `npm run test:unit` is the quick half. The first time, run `npx playwright install chromium`.
 
 Anything merged to `main` is tested, then published to GitHub Pages.

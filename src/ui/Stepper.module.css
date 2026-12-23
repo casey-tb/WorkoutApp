@@ -1,0 +1,99 @@
+.big {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr) 60px;
+  align-items: center;
+}
+
+.big button,
+.small button {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 30px;
+  background: var(--idle);
+}
+
+.big button:disabled,
+.small button:disabled {
+  color: var(--text-quiet);
+  opacity: 0.45;
+}
+
+.number {
+  display: flex;
+  /* The unit drops below the number when they don't fit side by side. */
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  column-gap: 6px;
+  font-size: 54px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+/* A weight like 1007.5 still has to fit between the buttons on the smallest iPhone. */
+.big[data-long] .number {
+  font-size: 38px;
+}
+
+.number input {
+  flex: none;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+}
+
+.number span {
+  color: var(--text-quiet);
+  font-size: 20px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 62px;
+}
+
+.label {
+  font-weight: 600;
+}
+
+.hint {
+  color: var(--text-quiet);
+  font-size: 14px;
+}
+
+.small {
+  flex: none;
+  display: grid;
+  grid-template-columns: 44px 88px 44px;
+  align-items: center;
+}
+
+.small button {
+  width: 44px;
+  height: 44px;
+  border-radius: 22px;
+}
+
+.small output {
+  font-size: 20px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.small output small {
+  color: var(--text-quiet);
+  font-size: 15px;
+  font-weight: 500;
+}

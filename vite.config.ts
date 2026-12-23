@@ -42,6 +42,8 @@ function appName(): Plugin {
 export default defineConfig({
   base: BASE_PATH,
   define: { __APP_VERSION__: JSON.stringify(process.env.GITHUB_SHA?.slice(0, 7) ?? 'local') },
+  // One file is fine here: the phone downloads it once and opens it from storage after that.
+  build: { chunkSizeWarningLimit: 800 },
   plugins: [
     react(),
     appName(),

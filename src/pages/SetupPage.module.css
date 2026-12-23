@@ -1,0 +1,58 @@
+.title {
+  margin: 12px 0 8px;
+}
+
+.options {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.options button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 74px;
+  padding: 10px 16px;
+  border: 3px solid var(--card);
+  border-radius: 20px;
+  background: var(--card);
+  text-align: left;
+}
+
+.options button[aria-pressed='true'] {
+  border-color: var(--text);
+}
+
+.options b,
+.options small {
+  display: block;
+}
+
+.options b {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.options small {
+  color: var(--text-quiet);
+  font-size: 15px;
+}
+
+.dots {
+  display: flex;
+  gap: 4px;
+}
+
+.dots i {
+  width: 14px;
+  height: 14px;
+  border-radius: 7px;
+  background: var(--day);
+}
+
+.unit {
+  margin: 22px 0 8px;
+  font-size: 16px;
+  font-weight: 600;
+}

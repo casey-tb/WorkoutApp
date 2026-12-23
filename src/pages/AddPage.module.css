@@ -1,0 +1,68 @@
+.search {
+  width: 100%;
+  height: 50px;
+  margin-top: 12px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--idle);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  appearance: none;
+}
+
+.search::placeholder {
+  color: var(--text-quiet);
+  font-weight: 400;
+}
+
+.results {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.results button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 60px;
+  text-align: left;
+}
+
+.results b,
+.results small {
+  display: block;
+}
+
+.results b {
+  font-weight: 600;
+}
+
+.results small {
+  color: var(--text-quiet);
+  font-size: 14px;
+}
+
+.results strong {
+  color: var(--day);
+  font-weight: 700;
+}
+
+.question {
+  margin-top: 18px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Stays in reach however long the list is. */
+.create {
+  position: sticky;
+  bottom: 0;
+  margin: auto -16px 0;
+  padding: 12px 16px max(12px, env(safe-area-inset-bottom));
+  background: var(--background);
+}

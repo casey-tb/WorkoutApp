@@ -59,6 +59,68 @@ button {
   -webkit-tap-highlight-color: transparent;
 }
 
+a {
+  color: inherit;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Keeps the page behind an open sheet from scrolling. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* The few looks shared by every page. Anything used on one page lives in that page's own file. */
+.button {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 16px;
+  border-radius: 26px;
+  background: var(--idle);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.button.white,
+.button.day {
+  min-height: 56px;
+  border-radius: 28px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.button.white {
+  background: var(--text);
+  color: var(--background);
+}
+
+.button.day {
+  background: var(--day);
+  color: var(--text-on-day);
+}
+
+.button:disabled {
+  opacity: 0.45;
+}
+
+.quiet {
+  color: var(--text-quiet);
+}
+
+.gap {
+  margin-top: 14px;
+}
+
 :focus-visible {
   outline: 3px solid var(--text);
   outline-offset: 2px;

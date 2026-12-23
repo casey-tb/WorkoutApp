@@ -8,4 +8,5 @@ playwright-report/
 
 # Workout backups are personal and this repo is public
 *backup*.json
+third-set-*.json
 backups/

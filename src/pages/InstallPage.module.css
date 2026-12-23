@@ -53,7 +53,7 @@
   height: 20px;
   vertical-align: -3px;
   fill: none;
-  stroke: var(--day-blue);
+  stroke: var(--text);
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
