@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import { addDay, deleteDay, moveDay, removeSlot, updateDay } from '../storage/store.ts'
 import { type Day, DAY_COLORS } from '../storage/types.ts'
 import { useAppData } from '../ui/app-data.tsx'
@@ -12,12 +11,9 @@ import { SlotList } from './SlotList.tsx'
 
 export function RoutinePage({ dayId }: { dayId?: string }) {
   const { days } = useAppData()
+  // A deleted day falls back to the first one. The address stays as it is, so undo brings you back to that day.
+  // Don't redirect from here: a redirect can land after the person has already left the page.
   const day = days.find((d) => d.id === dayId) ?? days[0]
-
-  // After a delete, or with an old link, the address should match what's on screen.
-  useEffect(() => {
-    if (day && day.id !== dayId) go(links.day(day.id), { replace: true })
-  }, [day, dayId])
 
   const add = async () => {
     const id = await attempt(addDay)

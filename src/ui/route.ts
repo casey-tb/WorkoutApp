@@ -12,9 +12,8 @@ export const links = {
   swap: (dayId: string, slotId: string) => `#/edit/${dayId}/${slotId}/swap`,
 }
 
-export function go(link: string, { replace = false } = {}) {
-  if (replace) location.replace(link)
-  else location.hash = link
+export function go(link: string) {
+  location.hash = link
 }
 
 export function useRoute(): string[] {

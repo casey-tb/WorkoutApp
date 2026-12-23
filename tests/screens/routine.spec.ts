@@ -39,6 +39,16 @@ test('a routine can be changed: rename, add your own, reorder, remove, undo', as
   await expect(page.getByText('Pin 4')).toBeVisible()
 })
 
+test('a deleted day comes back on screen with undo', async ({ page }) => {
+  await startFresh(page)
+  await page.getByRole('link', { name: 'Edit' }).click()
+  await page.getByRole('link', { name: 'Pull' }).click()
+  await page.getByRole('button', { name: 'Delete day' }).click()
+  await expect(page.getByLabel('Day name')).toHaveValue('Push')
+  await page.getByRole('button', { name: 'Undo' }).click()
+  await expect(page.getByLabel('Day name')).toHaveValue('Pull')
+})
+
 test('deleting every day still leaves a way back', async ({ page }) => {
   await startFresh(page)
   await page.getByRole('link', { name: 'Edit' }).click()
