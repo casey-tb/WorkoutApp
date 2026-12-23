@@ -61,3 +61,17 @@ test('the home screen gets a name, an icon and a full-screen window', async ({ p
   const icons = [iconUrl!, ...manifest.icons.map((icon: { src: string }) => `/WorkoutApp/${icon.src}`)]
   for (const icon of icons) expect((await request.get(icon)).headers()['content-type']).toBe('image/png')
 })
+
+test('nothing sits in the strip iOS blurs below the clock', async ({ page, context }) => {
+  const session = await context.newCDPSession(page)
+  await session.send('Emulation.setSafeAreaInsetsOverride', { insets: { top: 59, bottom: 34 } })
+  await startFresh(page)
+  for (const link of ['#/log', '#/progress', '#/settings', '#/edit/']) {
+    await page.goto(link)
+    await expect(page.getByRole('main')).toBeVisible()
+    const top = await page.evaluate(() =>
+      Math.min(...[...document.querySelectorAll('main a, main button')].map((element) => element.getBoundingClientRect().top)),
+    )
+    expect(top).toBeGreaterThanOrEqual(90)
+  }
+})

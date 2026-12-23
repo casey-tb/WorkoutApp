@@ -16,6 +16,9 @@
   --day: var(--text);
 
   --page-width: 480px;
+  /* Space above each page. When the app is drawn behind the clock, iOS blurs a strip that reaches past the safe
+     area, so clear that too. Newer installs start below the clock and only need a small gap. */
+  --page-top: max(8px, env(safe-area-inset-top) * 1.6);
   /* The iPhone's home bar strip is taller than it needs to be, so sit a little way into it. */
   --tabs-height: calc(50px + max(8px, env(safe-area-inset-bottom) - 10px));
 }

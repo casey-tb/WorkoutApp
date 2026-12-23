@@ -27,7 +27,6 @@ html {
   font: 400 16px/1.4 'Onest', system-ui, sans-serif;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  overscroll-behavior: none;
 }
 
 body {

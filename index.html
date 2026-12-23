@@ -6,7 +6,8 @@
     <meta name="theme-color" content="#000000" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="__APP_NAME__" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <!-- No apple-mobile-web-app-status-bar-style on purpose. "black-translucent" draws the app behind the clock, where
+         iOS 26 and later blur it. iOS only reads that tag when the app is added to the home screen. -->
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>__APP_NAME__</title>

@@ -5,7 +5,7 @@
   max-width: var(--page-width);
   min-height: 100dvh;
   margin: 0 auto;
-  padding: calc(env(safe-area-inset-top) + 8px) 16px max(24px, env(safe-area-inset-bottom));
+  padding: var(--page-top) 16px max(24px, env(safe-area-inset-bottom));
 }
 
 .withTabs {

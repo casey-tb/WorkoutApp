@@ -84,6 +84,7 @@ This is called double progression. It's a suggestion and never blocks what you t
 |---|---|---|
 | Rest timer can't alert you when the phone is locked | iOS pauses web apps in the background, and web pages can't vibrate an iPhone. Alerts would need a server | Keep the screen awake during a workout. Store the timer's end time so it's correct when you come back |
 | Deleting the home screen icon deletes the data | Data lives inside the installed app | Backups, reminders, and a clear warning in the app |
+| iOS 26 and later blur anything drawn near the clock | The app used to be drawn behind it. iOS reads that setting only when the app is added to the home screen | The app now starts below the clock. Older installs get extra space at the top until they're re-added |
 | Safari and the home screen app don't share data | iOS treats them as two separate apps | The page in Safari only shows "add me to your home screen", so nothing gets logged in the wrong place |
 | Safari can clear website data | Mostly affects sites that aren't installed | Install it, ask iOS for persistent storage, and back up anyway |
 | Other projects on the same github.io address share browser storage | Storage is split by domain, not by folder | Use a unique database name and never clear storage broadly |
@@ -134,7 +135,7 @@ Each phase ends with something usable on the phone.
 2. **Logging.** First run, routine editing, custom exercises, today, sets, rest timer, moving up, saving, backup and restore. *Done when:* you do one real gym session on it, and a backup restores everything.
 3. **Use it for a week.** Fix whatever annoys you before adding more. Things to watch for: whether swapping needs a "just today" choice (now a swap changes the routine until you swap back), and whether planks and other timed holds need seconds instead of reps.
 4. **Progress.** The "drop 10%" suggestion, three progress views, history editing. *Done when:* you can answer "am I getting stronger at bench?" in under ten seconds.
-5. **Finish.** Cardio (gets its own tab on the Log page), themes, empty screens, polish. Light mode needs a dark strip behind the clock, because iOS always draws it in white for this kind of app.
+5. **Finish.** Cardio (gets its own tab on the Log page), themes, empty screens, polish. Check on a real iPhone how the strip behind the clock looks in light mode.
 
 Backup ships in phase 2, before there's any data worth losing.
 
