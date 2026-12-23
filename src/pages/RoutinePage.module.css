@@ -1,0 +1,58 @@
+.title {
+  font-size: 26px;
+}
+
+.top a.done,
+.done {
+  padding: 0 18px;
+  border-radius: 22px;
+  background: var(--text);
+  color: var(--background);
+  font-weight: 700;
+}
+
+.addDay {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px dashed var(--text-quiet);
+  border-radius: 22px;
+}
+
+.colors {
+  display: flex;
+  justify-content: space-between;
+  /* Seven 44px circles only fit the smallest iPhones if the row runs a little wider than the page. */
+  margin: 12px -4px 10px;
+}
+
+.colors button {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 3px solid transparent;
+  border-radius: 22px;
+  background: var(--day);
+  background-clip: content-box;
+  padding: 3px;
+}
+
+.colors button[aria-pressed='true'] {
+  border-color: var(--text);
+}
+
+.dayActions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.dayActions button {
+  min-height: 44px;
+  color: var(--text-idle);
+}
+
+.dayActions button:disabled {
+  opacity: 0.4;
+}

@@ -1,23 +1,17 @@
-import { expect, type Page, test } from '@playwright/test'
-
-/** Pretend to be opened from the iPhone home screen. */
-async function openInstalled(page: Page, path = '') {
-  await page.addInitScript(() => Object.defineProperty(navigator, 'standalone', { value: true }))
-  await page.goto(path)
-}
+import { expect, test } from '@playwright/test'
+import { openInstalled, startFresh } from './app.ts'
 
 test('opens with no connection after being saved once', async ({ page, context }) => {
-  await openInstalled(page)
-  await expect(page.getByRole('status')).toContainText('opens without signal now')
+  await startFresh(page)
+  await page.goto('#/settings')
+  await expect(page.getByText('Opens without signal.')).toBeVisible()
   await page.close()
 
   await context.setOffline(true)
   const reopened = await context.newPage()
   await openInstalled(reopened)
-  await expect(reopened.getByRole('heading', { name: 'Log', exact: true })).toBeVisible()
-  await expect(reopened.getByRole('status')).toContainText('opens without signal now')
+  await expect(reopened.getByText('Bench press')).toBeVisible()
   expect(await reopened.evaluate(() => document.fonts.load('16px Onest').then((fonts) => fonts.length))).toBeGreaterThan(0)
-
   await reopened.getByRole('link', { name: 'Progress' }).click()
   await expect(reopened.getByRole('heading', { name: 'Progress', exact: true })).toBeVisible()
 })
@@ -29,7 +23,8 @@ test('Safari on iPhone shows the install steps and no app', async ({ page }) => 
 })
 
 test('tabs switch pages and mark the current one', async ({ page }) => {
-  await openInstalled(page, '#/progress')
+  await startFresh(page)
+  await page.goto('#/progress')
   const log = page.getByRole('link', { name: 'Log' })
   const progress = page.getByRole('link', { name: 'Progress' })
   await expect(progress).toHaveAttribute('aria-current', 'page')
@@ -46,8 +41,13 @@ test('nothing is blocked by the security policy or loaded from another site', as
   page.on('request', (request) => {
     if (!request.url().startsWith(baseURL!) && !request.url().startsWith('data:')) problems.push(request.url())
   })
-  await openInstalled(page)
-  await expect(page.getByRole('status')).toContainText('opens without signal now')
+  await startFresh(page)
+  for (const link of ['#/log', '#/progress', '#/settings', '#/edit/']) {
+    await page.goto(link)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1)
+  }
+  await page.goto('#/settings')
+  await expect(page.getByText('Opens without signal.')).toBeVisible()
   expect(problems).toEqual([])
 })
 

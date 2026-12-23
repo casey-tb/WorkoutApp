@@ -11,11 +11,14 @@
     "typecheck": "tsc --noEmit",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --port 4173 --strictPort",
-    "test": "playwright test",
-    "icons": "node scripts/make-icons.mjs"
+    "test": "npm run test:unit && npm run test:screens",
+    "icons": "node scripts/make-icons.mjs",
+    "test:unit": "vitest run",
+    "test:screens": "playwright test"
   },
   "dependencies": {
     "@fontsource-variable/onest": "^5.3.2",
+    "dexie": "^4.4.7",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
@@ -25,9 +28,11 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
+    "fake-indexeddb": "^6.2.9",
     "typescript": "^7.1.2",
     "vite": "^8.4.5",
     "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2",
     "workbox-build": "^7.4.1",
     "workbox-window": "^7.4.1"
   }

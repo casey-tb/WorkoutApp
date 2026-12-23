@@ -1,6 +1,6 @@
 # Workout tracker: the plan
 
-Status: phase 1 is built and waiting on a real iPhone test. How it looks is in [DESIGN.md](DESIGN.md).
+Status: phase 1 is done. Phase 2 is built and waiting on a real gym session. How it looks is in [DESIGN.md](DESIGN.md).
 
 ## Goal
 
@@ -18,13 +18,13 @@ One lifter to start, but built like a real app that anyone could pick up. It run
 
 Two pages, switched by two tabs at the bottom.
 
-**Log** is for doing the workout. The whole day is on one screen: each exercise shows today's weight, what you did last time, and whether the weight went up. Tap a set box to log it as shown, tap it again to fix it. No charts here. Tabs at the top switch between days and cardio, and "Edit" changes the routine.
+**Log** is for doing the workout. The whole day is on one screen: each exercise shows today's weight, what you did last time, and whether the weight went up. Tap a set box to log it as shown, tap it again to fix it. No charts here. Tabs at the top switch between days, and "Edit" changes the routine.
 
 Exercises with up to 3 sets show the boxes beside the name. With 4 or more, the boxes move to their own row and wrap. The day tabs scroll sideways when there are too many to fit.
 
 **Progress** is for looking back. One scrolling page: lifts with small charts, hard sets per muscle, a calendar of days trained, records, and cardio. Tap a lift for its full chart and sessions. Tap a calendar day to see or fix that workout. Settings and backup live here too.
 
-There's no finish button. Sets save as you tap them, and a workout closes itself after a few hours without a new set.
+There's no finish button. Sets save as you tap them, and a workout closes itself after four hours without a new set. Nothing has to run for that to happen. The app works it out from the time of the last set.
 
 **Details that matter under the bar**
 
@@ -33,6 +33,8 @@ There's no finish button. Sets save as you tap them, and a workout closes itself
 - Boxes are filled in with last time's reps. On a new weight they start at the bottom of the rep range, then follow what you got on the set before
 - Tapping a barbell weight shows which plates go on each side
 - Weight steps are set per exercise. Going from 20 to 25 on lateral raises is a 25% jump, so small lifts need small steps or more reps first
+- The first time you do an exercise, tapping a box asks for the weight. After that it's one tap
+- Swapping an exercise partway through keeps the sets you did. They show under "Also today"
 - The boxes are for working sets. Warm-ups don't get logged
 - Color is never the only signal. Done, next and not done also differ in fill or outline
 
@@ -99,7 +101,7 @@ The repo is public. The code is visible to anyone, but workout data stays on the
 | Charts | Hand-written SVG | Three simple charts don't justify a library |
 | Tests | Vitest for the math, Playwright for the screens | Suggestions and backups are where bugs would hurt |
 | Hosting | GitHub Actions to GitHub Pages | Merge to main and it's live |
-| Exercises | [free-exercise-db](https://github.com/yuhonas/free-exercise-db) | 897 exercises tagged by muscle and equipment. The text is public domain. The photos aren't clearly licensed, so we don't use them |
+| Exercises | [free-exercise-db](https://github.com/yuhonas/free-exercise-db) | 678 strength exercises from it, tagged by muscle and equipment, with everyday names for the common ones. `scripts/make-library.mjs` builds the list. The text is public domain. The photos aren't clearly licensed, so we don't use them |
 
 Security basics: no third-party scripts, a content security policy, deploy permissions limited to what Pages needs, and imported backup files checked before anything is overwritten.
 
@@ -129,10 +131,10 @@ If accounts happen, the likely route is Supabase (hosted Postgres with logins), 
 Each phase ends with something usable on the phone.
 
 1. **Skeleton.** Empty app live on GitHub Pages. *Done when:* it installs on the iPhone and opens in airplane mode.
-2. **Logging.** First run, routine editing, custom exercises, today, sets, rest timer, saving, backup and restore. *Done when:* you do one real gym session on it, and a backup restores everything.
-3. **Use it for a week.** Fix whatever annoys you before adding more.
-4. **Progress.** Suggestions, three progress views, history editing. *Done when:* you can answer "am I getting stronger at bench?" in under ten seconds.
-5. **Finish.** Cardio, themes, empty screens, polish. Light mode needs a dark strip behind the clock, because iOS always draws it in white for this kind of app.
+2. **Logging.** First run, routine editing, custom exercises, today, sets, rest timer, moving up, saving, backup and restore. *Done when:* you do one real gym session on it, and a backup restores everything.
+3. **Use it for a week.** Fix whatever annoys you before adding more. Things to watch for: whether swapping needs a "just today" choice (now a swap changes the routine until you swap back), and whether planks and other timed holds need seconds instead of reps.
+4. **Progress.** The "drop 10%" suggestion, three progress views, history editing. *Done when:* you can answer "am I getting stronger at bench?" in under ten seconds.
+5. **Finish.** Cardio (gets its own tab on the Log page), themes, empty screens, polish. Light mode needs a dark strip behind the clock, because iOS always draws it in white for this kind of app.
 
 Backup ships in phase 2, before there's any data worth losing.
 

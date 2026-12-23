@@ -1,0 +1,32 @@
+.area {
+  position: fixed;
+  inset: auto 0 calc(var(--tabs-height) + 68px);
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  padding: 0 8px;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  max-width: calc(var(--page-width) - 16px);
+  min-height: 52px;
+  padding: 4px 18px;
+  border-radius: 26px;
+  background: var(--text);
+  color: var(--background);
+  font-weight: 600;
+  pointer-events: auto;
+}
+
+.toast button {
+  min-height: 44px;
+  padding: 0 4px;
+  font-weight: 800;
+  text-decoration: underline;
+}

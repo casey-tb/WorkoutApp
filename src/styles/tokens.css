@@ -4,16 +4,40 @@
 
   --background: #000000;
   --card: #17181b;
+  --sheet: #1f2024;
   --idle: #2a2b30;
   --text: #ffffff;
   --text-quiet: #a6a9b0;
+  --text-idle: #d5d7dc;
+  --text-on-day: #1a0b08;
   --outline-quiet: #3a3c42;
 
-  --day-coral: #ff7a6b;
-  --day-blue: #5aa9ff;
-  --day-green: #4fd38a;
+  /* The color of the training day. Anything with data-color sets it for what's inside. */
+  --day: var(--text);
 
   --page-width: 480px;
   /* The iPhone's home bar strip is taller than it needs to be, so sit a little way into it. */
   --tabs-height: calc(50px + max(8px, env(safe-area-inset-bottom) - 10px));
+}
+
+[data-color='coral'] {
+  --day: #ff7a6b;
+}
+[data-color='blue'] {
+  --day: #5aa9ff;
+}
+[data-color='green'] {
+  --day: #4fd38a;
+}
+[data-color='yellow'] {
+  --day: #ffc24b;
+}
+[data-color='purple'] {
+  --day: #c79bff;
+}
+[data-color='pink'] {
+  --day: #ff8fc7;
+}
+[data-color='teal'] {
+  --day: #4fd0d6;
 }

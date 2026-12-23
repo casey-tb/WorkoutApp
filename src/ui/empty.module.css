@@ -1,3 +1,9 @@
+.page {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 60px) 16px 40px;
+}
+
 .empty {
   margin-top: 72px;
 }
@@ -19,18 +25,4 @@
   height: 112px;
   border: 2px dashed var(--outline-quiet);
   border-radius: 18px;
-}
-
-.empty .status {
-  margin-top: 28px;
-  padding: 14px 16px;
-  border-radius: 18px;
-  background: var(--card);
-  color: var(--text);
-  font-size: 16px;
-}
-
-.empty .version {
-  margin-top: 28px;
-  font-size: 14px;
 }

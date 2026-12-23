@@ -1,0 +1,18 @@
+.plates {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 48px;
+  margin: 10px 0;
+  text-align: center;
+}
+
+.plates svg {
+  flex: none;
+  fill: var(--text-quiet);
+}
+
+.plates .plate {
+  fill: var(--text);
+}

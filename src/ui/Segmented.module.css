@@ -1,0 +1,25 @@
+.group {
+  flex: none;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  border-radius: 22px;
+  background: var(--idle);
+}
+
+.group[data-compact] {
+  width: 136px;
+}
+
+.group button {
+  min-height: 44px;
+  padding: 0 4px;
+  border-radius: 22px;
+  color: var(--text-idle);
+  font-weight: 600;
+}
+
+.group button[aria-pressed='true'] {
+  background: var(--text);
+  color: var(--background);
+}

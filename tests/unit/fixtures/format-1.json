@@ -1,0 +1,186 @@
+{
+ "app": "third-set",
+ "format": 1,
+ "exportedAt": 1797900000000,
+ "settings": {
+  "setUpAt": 1797000000000,
+  "unit": "lb",
+  "restSeconds": 90,
+  "keepAwake": false,
+  "lastBackupAt": null,
+  "backupReminderSnoozedUntil": null
+ },
+ "exercises": [
+  {
+   "id": "lib:Barbell_Bench_Press_-_Medium_Grip",
+   "createdAt": 1797000000000,
+   "updatedAt": 1797000000000,
+   "deletedAt": null,
+   "name": "Bench press",
+   "muscle": "Chest",
+   "helpers": [
+    "Shoulders",
+    "Triceps"
+   ],
+   "equipment": "Barbell",
+   "kind": "weight",
+   "perHand": false,
+   "step": null,
+   "note": "",
+   "custom": false
+  },
+  {
+   "id": "c1",
+   "createdAt": 1797000000000,
+   "updatedAt": 1797000000000,
+   "deletedAt": null,
+   "name": "Belt squat",
+   "muscle": "Quads",
+   "helpers": [],
+   "equipment": "Machine",
+   "kind": "weight",
+   "perHand": false,
+   "step": {
+    "value": 2.5,
+    "unit": "kg"
+   },
+   "note": "Pin 4",
+   "custom": true
+  }
+ ],
+ "days": [
+  {
+   "id": "d1",
+   "createdAt": 1797000000000,
+   "updatedAt": 1797000000000,
+   "deletedAt": null,
+   "name": "Push",
+   "color": "coral",
+   "position": 0,
+   "slots": [
+    {
+     "id": "s1",
+     "exerciseId": "lib:Barbell_Bench_Press_-_Medium_Grip",
+     "sets": 3,
+     "repMin": 6,
+     "repMax": 8,
+     "restSeconds": null,
+     "chosenWeight": null
+    },
+    {
+     "id": "s2",
+     "exerciseId": "c1",
+     "sets": 4,
+     "repMin": 10,
+     "repMax": 12,
+     "restSeconds": 180,
+     "chosenWeight": {
+      "value": 60,
+      "unit": "kg",
+      "at": 1797000000000
+     }
+    }
+   ]
+  },
+  {
+   "id": "d2",
+   "createdAt": 1797000000000,
+   "updatedAt": 1797000000005,
+   "deletedAt": 1797000000005,
+   "name": "Old day",
+   "color": "teal",
+   "position": 1,
+   "slots": []
+  }
+ ],
+ "workouts": [
+  {
+   "id": "w1",
+   "createdAt": 1797000000000,
+   "updatedAt": 1797000000009,
+   "deletedAt": null,
+   "dayId": "d1",
+   "dayName": "Push",
+   "dayColor": "coral",
+   "startedAt": 1797000000000,
+   "lastSetAt": 1797000600000,
+   "exercises": [
+    {
+     "slotId": "s1",
+     "exerciseId": "lib:Barbell_Bench_Press_-_Medium_Grip",
+     "name": "Bench press",
+     "muscle": "Chest",
+     "helpers": [
+      "Shoulders",
+      "Triceps"
+     ],
+     "equipment": "Barbell",
+     "kind": "weight",
+     "perHand": false,
+     "repMin": 6,
+     "repMax": 8,
+     "sets": [
+      {
+       "value": 135,
+       "unit": "lb",
+       "reps": 8,
+       "at": 1797000000000
+      },
+      {
+       "value": 135,
+       "unit": "lb",
+       "reps": 7,
+       "at": 1797000300000
+      },
+      null
+     ],
+     "moveUp": null
+    }
+   ]
+  },
+  {
+   "id": "w2",
+   "createdAt": 1797604800000,
+   "updatedAt": 1797604800009,
+   "deletedAt": null,
+   "dayId": "d1",
+   "dayName": "Push",
+   "dayColor": "coral",
+   "startedAt": 1797604800000,
+   "lastSetAt": 1797605400000,
+   "exercises": [
+    {
+     "slotId": "s1",
+     "exerciseId": "lib:Barbell_Bench_Press_-_Medium_Grip",
+     "name": "Bench press",
+     "muscle": "Chest",
+     "helpers": [
+      "Shoulders",
+      "Triceps"
+     ],
+     "equipment": "Barbell",
+     "kind": "weight",
+     "perHand": false,
+     "repMin": 6,
+     "repMax": 8,
+     "sets": [
+      {
+       "value": 140,
+       "unit": "lb",
+       "reps": 8,
+       "at": 1797604800000
+      },
+      {
+       "value": 140,
+       "unit": "lb",
+       "reps": 7,
+       "at": 1797605100000
+      },
+      null
+     ],
+     "moveUp": null
+    }
+   ]
+  }
+ ]
+}

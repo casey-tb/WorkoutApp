@@ -4,9 +4,11 @@ A workout tracker. Runs as a web app on GitHub Pages, installed to an iPhone hom
 
 Read `docs/PLAN.md` before doing any work. It has the scope, data shapes, suggestion rules and build order. Read `docs/DESIGN.md` before touching anything visible. If a request conflicts with it, say so, and update the plan when a decision changes.
 
-**Current phase: 1, skeleton.** Built, but not finished until it installs on the user's iPhone and opens in airplane mode. Don't start phase 2 before that's confirmed. Update this line when the phase changes.
+**Current phase: 2, logging.** Built, but not finished until the user does one real gym session on it and a backup restores everything. Phase 3 is a week of using it and fixing what annoys them. Don't start phase 4 before that. Update this line when the phase changes.
 
-Commands: `npm run dev`, `npm test` (builds, then checks the built app in Chromium at iPhone size), `npm run icons` after editing `public/icon.svg`.
+Commands: `npm run dev`, `npm test` (everything), `npm run test:unit` (logic, storage and backups, under a second), `npm run test:screens` (builds, then checks the built app in Chromium at iPhone size), `npm run icons` after editing `public/icon.svg`.
+
+Where things are: `src/logic` is plain functions with no screen or storage code, `src/storage` is the only place that touches Dexie, `src/pages` is one file per screen, `src/ui` is shared pieces. `tests/unit/fixtures/format-1.json` is a made-up backup in the first format. Never edit it. A new format gets a new file, and the old one has to keep loading.
 
 ## Rules that matter here
 
@@ -45,3 +47,4 @@ Read this before starting. When the user corrects you, states a preference, or y
 - Wrote `useEffect(() => someCall())`, which hands React the return value as a cleanup function. It blanked the app on every tab change. Always use braces in effects.
 - Called the site live because the deploy job was green, but Pages was in "Deploy from a branch" mode and served the raw source over it, which shows as a blank white page. After a deploy, check that no "pages build and deployment" run exists or finished later. Pages source must be GitHub Actions.
 - Designed screens around one tidy example (3 sets, reps under 10, 5 short tabs). Check every screen with too little and too much: no data, 1 set, 8 sets, 20 reps, long names, a dozen days.
+- Checked that buttons fit but not the text beside them, so "kg" slid under a button on the small iPhone. Look at the screenshots even when the size test passes.
